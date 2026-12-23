@@ -98,7 +98,7 @@ curl http://localhost:4499
 
 1. Update the image in `k8s/deployment.yaml`:
    ```yaml
-   image: ghcr.io/aadi1903/wisecow:latest
+   image: ghcr.io/aadi1903/wisecow-app:latest
    ```
 2. Ensure an NGINX Ingress Controller is installed in the cluster.
 3. Create the TLS Secret (see Section 9).

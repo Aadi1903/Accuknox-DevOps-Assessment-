@@ -22,7 +22,7 @@ spec:
       containers:
         - name: wisecow
           # Replace <REGISTRY_USER> with your Docker Hub username or ghcr.io/<OWNER>
-          image: ghcr.io/aadi1903/wisecow:latest
+          image: ghcr.io/aadi1903/wisecow-app:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
