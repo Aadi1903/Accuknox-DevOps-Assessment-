@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wisecow-ingress
+  labels:
+    app: wisecow
+  annotations:
+    # Assumes an NGINX Ingress Controller is installed in the cluster
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    # Optional: uncomment if using cert-manager to issue certificates automatically
+    # cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        # Placeholder hostname; replace with your actual domain or local hosts entry
+        - wisecow.example.com
+      # Name of the Kubernetes TLS Secret containing tls.crt and tls.key
+      secretName: wisecow-tls-secret
+  rules:
+    - host: wisecow.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wisecow-service
+                port:
+                  number: 80

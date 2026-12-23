@@ -1,0 +1,23 @@
+# Version control
+.git
+.gitignore
+
+# CI/CD and Kubernetes manifests (not needed inside the container image)
+.github
+k8s
+
+# Documentation and metadata
+README.md
+LICENSE
+*.md
+
+# Local runtime artifacts
+response
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+*.swp
+*.swo
